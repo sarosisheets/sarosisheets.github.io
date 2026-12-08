@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does Making Tax Digital Apply to Me? Free MTD Checker for Sole Traders &amp; Landlords</title>
+<meta name="description" content="Free Making Tax Digital checker. Enter your self-employed and property income to see whether MTD for Income Tax applies to you from April 2026, 2027 or 2028.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="logo" href="./">Sarosi Sheets</a>
+<nav><a href="mtd-checker.html">MTD checker</a><a href="uk-self-employed-tax-calculator.html">UK tax calculator</a><a href="mileage-deduction-calculator.html">Mileage calculator</a></nav></div></header>
+<main class="wrap">
+<h1>Does Making Tax Digital apply to me?</h1>
+<p class="lede">Enter your yearly income from self-employment and property. We'll show when Making Tax Digital (MTD) for Income Tax is likely to start for you.</p>
+
+<div class="card">
+  <div class="grid two">
+    <div class="field"><label for="se">Self-employed income<span class="hint">Total sales/turnover before expenses</span></label>
+      <div class="prefix"><span>£</span><input id="se" type="number" inputmode="decimal" min="0" step="100" placeholder="0"></div></div>
+    <div class="field"><label for="prop">Property income<span class="hint">Total rent received before expenses</span></label>
+      <div class="prefix"><span>£</span><input id="prop" type="number" inputmode="decimal" min="0" step="100" placeholder="0"></div></div>
+  </div>
+  <div id="out" class="result" aria-live="polite">
+    <div>Your qualifying income</div>
+    <div class="big" id="total">£0</div>
+    <div id="msg">Enter your income above.</div>
+  </div>
+</div>
+
+<section class="cta">
+  <h2>Get your records MTD-ready</h2>
+  <p>The UK Sole Trader Record Keeper logs income and expenses in HMRC categories, totals each MTD quarter and shows its deadline, and estimates your tax. It works in Excel and Google Sheets.</p>
+  <a class="btn" href="https://sarosi.gumroad.com/l/uk-sole-trader-record-keeper">See the template: £8.99</a>
+</section>
+
+<section class="faq">
+<h2>Making Tax Digital for Income Tax: the key points</h2>
+<h3>Who has to use MTD for Income Tax?</h3>
+<p>Sole traders and landlords whose qualifying income is over the threshold. Qualifying income is your self-employment turnover plus your property income, before expenses. The thresholds are £50,000 from 6 April 2026, £30,000 from 6 April 2027 and £20,000 from 6 April 2028.</p>
+<h3>Which year's income counts?</h3>
+<p>HMRC uses the income on an earlier tax return. For example, your 2025 to 2026 return decides whether you join in April 2027. HMRC normally writes to you when you need to sign up.</p>
+<h3>What does MTD mean day to day?</h3>
+<p>You keep digital records and send a summary update to HMRC every quarter, using MTD-compatible software. The quarterly deadlines are 7 August, 7 November, 7 February and 7 May. You still finalise your tax by 31 January after the tax year ends.</p>
+<h3>Can I use a spreadsheet?</h3>
+<p>Yes, for your records. To send updates from a spreadsheet you also need HMRC-recognised "bridging" software, which links the spreadsheet to HMRC. Check GOV.UK's list of compatible software.</p>
+<h3>Are there exemptions?</h3>
+<p>Some people can apply for an exemption, for example if it isn't practical for them to use digital tools. Check GOV.UK for the current rules.</p>
+</section>
+<p class="small">This checker gives general information only, not tax advice. Rules can change: check GOV.UK "Making Tax Digital for Income Tax" for your situation.</p>
+</main>
+<footer><div class="wrap"><nav><a href="./">All free tools</a><a href="https://sarosi.gumroad.com">Templates shop</a></nav>Sarosi Sheets · Free calculators for the self-employed · General information, not tax advice.</div></footer>
+<script>
+const se=document.getElementById('se'),pr=document.getElementById('prop'),out=document.getElementById('out'),tot=document.getElementById('total'),msg=document.getElementById('msg');
+const gbp=n=>'£'+Math.round(n).toLocaleString('en-GB');
+function run(){
+  const v=(+se.value||0)+(+pr.value||0);tot.textContent=gbp(v);out.className='result';
+  if(!se.value&&!pr.value){msg.textContent='Enter your income above.';return}
+  if(v>50000){out.classList.add('warn');msg.innerHTML='<strong>MTD applies from 6 April 2026</strong> if your income was at this level on your 2024 to 2025 tax return. If not, it is likely to start from April 2027.'}
+  else if(v>30000){out.classList.add('warn');msg.innerHTML='<strong>MTD is likely to apply from 6 April 2027</strong> (threshold £30,000). Now is a good time to move your records into a digital format.'}
+  else if(v>20000){out.classList.add('warn');msg.innerHTML='<strong>MTD is likely to apply from 6 April 2028</strong> (threshold £20,000).'}
+  else{out.classList.add('ok');msg.innerHTML='<strong>Not yet.</strong> At £20,000 or less you are below every announced threshold. Keep an eye on GOV.UK in case this changes.'}
+}
+se.addEventListener('input',run);pr.addEventListener('input',run);
+</script>
+</body>
+</html>
