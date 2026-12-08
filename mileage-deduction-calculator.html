@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mileage Deduction Calculator 2026 for Gig Drivers (72.5¢/mile) | Free</title>
+<meta name="description" content="Free 2026 mileage deduction calculator for rideshare and delivery drivers. See your IRS standard mileage deduction at 72.5 cents per mile and an estimate of the tax it saves.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="logo" href="./">Sarosi Sheets</a>
+<nav><a href="mtd-checker.html">MTD checker</a><a href="uk-self-employed-tax-calculator.html">UK tax calculator</a><a href="mileage-deduction-calculator.html">Mileage calculator</a></nav></div></header>
+<main class="wrap">
+<h1>Mileage deduction calculator for gig drivers (2026)</h1>
+<p class="lede">See what your business miles are worth at the 2026 IRS standard mileage rate of 72.5¢ per mile, and roughly how much tax that saves you.</p>
+
+<div class="card">
+  <div class="grid two">
+    <div class="field"><label for="miles">Business miles this year<span class="hint">Miles driven for work, including driving to pickups</span></label>
+      <input id="miles" type="number" inputmode="decimal" min="0" step="10" placeholder="0"></div>
+    <div class="field"><label for="br">Federal income tax bracket<span class="hint">Not sure? Most part-time drivers are in 10% or 12%</span></label>
+      <select id="br"><option value="0.10">10%</option><option value="0.12" selected>12%</option><option value="0.22">22%</option><option value="0.24">24%</option><option value="0.32">32%</option></select></div>
+  </div>
+  <div class="result ok" aria-live="polite">
+    <div>Your mileage deduction</div>
+    <div class="big" id="ded">$0</div>
+    <table class="rows">
+      <tr><td>Self-employment tax saved (about 14.1%)</td><td id="se">$0</td></tr>
+      <tr><td>Federal income tax saved</td><td id="fit">$0</td></tr>
+      <tr class="total"><td>Estimated total tax saved</td><td id="save">$0</td></tr>
+    </table>
+  </div>
+</div>
+
+<section class="cta">
+  <h2>Every mile you don't log is money lost</h2>
+  <p>The Driver Mileage + Tax Tracker turns odometer readings into miles and works out your deduction. It also shows earnings per mile and per app, and quarterly tax estimates. Excel + Google Sheets.</p>
+  <a class="btn" href="https://sarosi.gumroad.com/l/driver-mileage-tax-tracker">See the tracker: $6.99</a>
+</section>
+
+<section class="faq">
+<h2>Mileage deductions: the key points</h2>
+<h3>What is the 2026 standard mileage rate?</h3>
+<p>72.5 cents per business mile, as set by the IRS for 2026. It covers gas, wear and tear, insurance and depreciation, so you can't also deduct those costs separately.</p>
+<h3>Which miles count?</h3>
+<p>Generally, miles driven while working: driving to a pickup, carrying a passenger or order, and driving between jobs. Personal trips and commuting don't count.</p>
+<h3>Do I need a log?</h3>
+<p>Yes. The IRS expects a record made at the time: the date, miles, and business purpose. Odometer readings at the start and end of each shift are an easy way to do it. App mileage summaries often miss the miles driven between orders.</p>
+<h3>How is the tax saving worked out?</h3>
+<p>The deduction lowers your self-employment profit. That saves self-employment tax (15.3% on 92.35% of profit, about 14.1%) plus income tax at your bracket. State income tax savings would come on top.</p>
+</section>
+<p class="small">Estimate only, for US federal taxes. Your actual saving depends on your full tax situation. General information, not tax advice; see IRS guidance or a tax professional.</p>
+</main>
+<footer><div class="wrap"><nav><a href="./">All free tools</a><a href="https://sarosi.gumroad.com">Templates shop</a></nav>Sarosi Sheets · Free calculators for the self-employed · General information, not tax advice.</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+function run(){
+  const d=(+$('miles').value||0)*0.725, se=d*0.9235*0.153, fit=d*(+$('br').value);
+  $('ded').textContent=usd(d);$('se').textContent=usd(se);$('fit').textContent=usd(fit);$('save').textContent=usd(se+fit);
+}
+$('miles').addEventListener('input',run);$('br').addEventListener('change',run);
+</script>
+</body>
+</html>
