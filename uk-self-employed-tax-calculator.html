@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UK Self-Employed Tax Calculator 2026/27: Income Tax &amp; National Insurance | Free</title>
+<meta name="description" content="Free UK self-employed tax calculator for 2026/27. Enter your income and expenses to estimate Income Tax, Class 4 National Insurance and how much to set aside each month.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="logo" href="./">Sarosi Sheets</a>
+<nav><a href="mtd-checker.html">MTD checker</a><a href="uk-self-employed-tax-calculator.html">UK tax calculator</a><a href="mileage-deduction-calculator.html">Mileage calculator</a></nav></div></header>
+<main class="wrap">
+<h1>UK self-employed tax calculator (2026/27)</h1>
+<p class="lede">Estimate the Income Tax and National Insurance on your self-employed profit, and how much to put aside each month.</p>
+
+<div class="card">
+  <div class="grid two">
+    <div class="field"><label for="inc">Income for the year<span class="hint">Total sales/turnover</span></label>
+      <div class="prefix"><span>£</span><input id="inc" type="number" inputmode="decimal" min="0" step="100" placeholder="0"></div></div>
+    <div class="field"><label for="exp">Allowable expenses<span class="hint">Business costs for the year</span></label>
+      <div class="prefix"><span>£</span><input id="exp" type="number" inputmode="decimal" min="0" step="100" placeholder="0"></div></div>
+  </div>
+  <div class="result" aria-live="polite">
+    <div>Estimated tax and NI for the year</div>
+    <div class="big" id="total">£0</div>
+    <table class="rows">
+      <tr><td>Profit</td><td id="profit">£0</td></tr>
+      <tr><td>Personal Allowance</td><td id="pa">£0</td></tr>
+      <tr><td>Income Tax</td><td id="it">£0</td></tr>
+      <tr><td>Class 4 National Insurance</td><td id="ni">£0</td></tr>
+      <tr><td>Share of profit</td><td id="rate">0%</td></tr>
+      <tr class="total"><td>Set aside each month</td><td id="month">£0</td></tr>
+    </table>
+    <p class="small" id="poa" style="margin:10px 0 0"></p>
+  </div>
+</div>
+
+<section class="cta">
+  <h2>Track this all year, not just once</h2>
+  <p>The UK Sole Trader Record Keeper works this estimate out automatically as you log income and expenses. It also totals each Making Tax Digital quarter. Excel + Google Sheets.</p>
+  <a class="btn" href="https://sarosi.gumroad.com/l/uk-sole-trader-record-keeper">See the template: £8.99</a>
+</section>
+
+<section class="faq">
+<h2>How the calculation works</h2>
+<h3>Profit</h3>
+<p>Tax is charged on profit: your income minus allowable business expenses.</p>
+<h3>Income Tax</h3>
+<p>The first £12,570 is tax-free (the Personal Allowance). Profit above that is taxed at 20% up to £50,270, 40% up to £125,140 and 45% above that. The Personal Allowance shrinks by £1 for every £2 of income over £100,000.</p>
+<h3>National Insurance</h3>
+<p>Self-employed people pay Class 4 National Insurance: 6% on profit between £12,570 and £50,270, and 2% above that. Class 2 is no longer compulsory.</p>
+<h3>Payments on account</h3>
+<p>If your Self Assessment bill is over £1,000, HMRC usually asks for advance payments towards next year's bill on 31 January and 31 July. Your first year's bill can feel much bigger than expected because of this.</p>
+</section>
+<p class="small">Estimate for 2026/27 using rates for England, Wales and Northern Ireland, assuming self-employment is your only income. Scottish Income Tax rates differ. General information, not tax advice.</p>
+</main>
+<footer><div class="wrap"><nav><a href="./">All free tools</a><a href="https://sarosi.gumroad.com">Templates shop</a></nav>Sarosi Sheets · Free calculators for the self-employed · General information, not tax advice.</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const gbp=n=>'£'+Math.round(n).toLocaleString('en-GB');
+function run(){
+  const profit=Math.max(0,(+$('inc').value||0)-(+$('exp').value||0));
+  let pa=12570; if(profit>100000) pa=Math.max(0,pa-(profit-100000)/2);
+  const taxable=Math.max(0,profit-pa);
+  const b=Math.min(taxable,37700), h=Math.min(Math.max(taxable-37700,0),125140-37700), a=Math.max(taxable-125140,0);
+  const it=b*.2+h*.4+a*.45;
+  const ni=Math.max(0,Math.min(profit,50270)-12570)*.06+Math.max(0,profit-50270)*.02;
+  const t=it+ni;
+  $('profit').textContent=gbp(profit);$('pa').textContent=gbp(pa);$('it').textContent=gbp(it);$('ni').textContent=gbp(ni);
+  $('total').textContent=gbp(t);$('month').textContent=gbp(t/12);
+  $('rate').textContent=(profit?Math.round(t/profit*1000)/10:0)+'%';
+  $('poa').textContent=t>1000?'Your bill is over £1,000, so HMRC will probably also ask for payments on account (see below).':'';
+}
+$('inc').addEventListener('input',run);$('exp').addEventListener('input',run);
+</script>
+</body>
+</html>
